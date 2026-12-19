@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 permissions:
@@ -108,6 +110,7 @@ jobs:
         run: npm audit --prefix web --audit-level=high
 
   cross-build:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs: [verify, security]
     runs-on: ubuntu-latest
     timeout-minutes: 20

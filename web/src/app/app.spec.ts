@@ -273,7 +273,10 @@ describe('App', () => {
     expect(compiled.querySelector('app-commit-graph')).toBeTruthy();
     expect(router.url).toBe('/revisions');
 
-    compiled.querySelector<HTMLAnchorElement>('a[aria-label="Bookmarks"]')?.click();
+    const bookmarksLink = compiled.querySelector<HTMLAnchorElement>('a[aria-label="Bookmarks"]');
+    expect(bookmarksLink).toBeTruthy();
+    bookmarksLink!.click();
+    fixture.detectChanges();
     for (let attempt = 0; attempt < 50 && router.url !== '/bookmarks'; attempt++) {
       await new Promise((resolve) => setTimeout(resolve));
       await flushBookmarksIfPresent();

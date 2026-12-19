@@ -3,9 +3,9 @@
 ## Requirements
 
 - `jj` available on `PATH`
-- Go 1.27.4
-- Node.js 24
-- npm 11
+- Go (see `go.mod`)
+- Node.js (see `.github/workflows/ci.yml`)
+- npm (see `package.json`)
 - `gofumpt` for Go formatting checks
 
 ## Run locally
